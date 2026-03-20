@@ -1,0 +1,111 @@
+# ============================================================
+# Hybrid Financial Econometrics Framework - Configuration
+# ============================================================
+
+project:
+  name: "Healthcare Stock Forecasting"
+  version: "1.0.0"
+  random_seed: 42
+
+# ── Data Settings ──────────────────────────────────────────
+data:
+  tickers:
+    - XLV   # Health Care Select Sector SPDR Fund
+    - UNH   # UnitedHealth Group
+    - JNJ   # Johnson & Johnson
+    - PFE   # Pfizer
+    - ABT   # Abbott Laboratories
+  start_date: "2015-01-01"
+  end_date: "2024-12-31"
+  fred_series:
+    interest_rate: "GS10"          # 10-Year Treasury Constant Maturity Rate
+    gdp_growth:    "A191RL1Q225SBEA" # Real GDP Growth Rate (quarterly)
+    healthcare_spending: "HLTHSCPCHCSA" # Health Care: PCE (monthly)
+    cpi:           "CPIAUCSL"      # Consumer Price Index
+  vix_ticker: "^VIX"
+  target_ticker: "XLV"
+  target_column: "log_return"
+  test_size: 0.2
+  val_size:  0.1
+
+# ── Preprocessing ──────────────────────────────────────────
+preprocessing:
+  interpolation_method: "linear"
+  fillna_method: "ffill"
+  outlier_threshold: 4.0          # z-score threshold
+  min_periods: 252                 # minimum trading days
+
+# ── GARCH Settings ────────────────────────────────────────
+garch:
+  p: 1
+  q: 1
+  model_type: "GARCH"             # GARCH | EGARCH | GJR-GARCH
+  dist: "normal"                  # normal | t | skewt
+  mean_model: "Constant"
+  vol_model: "GARCH"
+  forecast_horizon: 22            # ~1 month
+
+# ── VAR Settings ──────────────────────────────────────────
+var:
+  max_lags: 12
+  ic: "aic"                       # aic | bic | hqic
+  granger_maxlag: 8
+  irf_periods: 20
+  fevd_periods: 20
+  significance: 0.05
+
+# ── ARIMA Settings ────────────────────────────────────────
+arima:
+  max_p: 5
+  max_q: 5
+  max_d: 2
+  seasonal: false
+  information_criterion: "aic"
+  stepwise: true
+
+# ── LSTM Settings ─────────────────────────────────────────
+lstm:
+  sequence_length: 60
+  units: [128, 64]
+  dropout: 0.2
+  recurrent_dropout: 0.1
+  dense_units: [32]
+  learning_rate: 0.001
+  batch_size: 32
+  epochs: 100
+  patience: 15
+  min_delta: 0.0001
+  validation_split: 0.1
+  optimizer: "adam"
+  loss: "mse"
+
+# ── Hybrid Model Settings ─────────────────────────────────
+hybrid:
+  combination_method: "additive"  # additive | weighted
+  weight_arima: 0.6
+  weight_lstm:  0.4
+
+# ── Evaluation Settings ───────────────────────────────────
+evaluation:
+  metrics:
+    - RMSE
+    - MAE
+    - MAPE
+    - DirectionalAccuracy
+    - R2
+  rolling_window: 22              # rolling forecast window
+  confidence_level: 0.95
+
+# ── Paths ─────────────────────────────────────────────────
+paths:
+  raw_data:       "data/raw"
+  processed_data: "data/processed"
+  models:         "models/saved_models"
+  plots:          "outputs/plots"
+  metrics:        "outputs/metrics"
+
+# ── Logging ───────────────────────────────────────────────
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  log_file: "outputs/run.log"

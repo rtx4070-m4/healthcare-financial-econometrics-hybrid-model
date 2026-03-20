@@ -1,0 +1,45 @@
+# ============================================================
+# Hybrid Financial Econometrics Framework - Requirements
+# ============================================================
+
+# Core Scientific
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+
+# Financial Data
+yfinance==0.2.40
+fredapi==0.5.2
+pandas-datareader==0.10.0
+
+# Statistical / Econometrics
+statsmodels==0.14.2
+arch==7.0.0
+pmdarima==2.0.4
+
+# Machine Learning / Deep Learning
+scikit-learn==1.5.0
+tensorflow==2.16.1
+keras==3.3.3
+
+# Visualization
+matplotlib==3.9.0
+seaborn==0.13.2
+plotly==5.22.0
+
+# Dashboard
+streamlit==1.35.0
+
+# Utilities
+pyyaml==6.0.1
+tqdm==4.66.4
+joblib==1.4.2
+loguru==0.7.2
+
+# Jupyter
+jupyter==1.0.0
+ipykernel==6.29.4
+nbformat==5.10.4
+
+# Formatting & Quality
+black==24.4.2
